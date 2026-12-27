@@ -1,29 +1,42 @@
-# Welcome to your Lovable project
+# GeoShield AI
 
-This project was built with [Lovable](https://lovable.dev).
+A hazard dashboard for exploring risk areas, affected populations and past events across seven hazard types. It includes a standalone map for quick demos and a React project for development.
 
-## Build with Lovable
+[Standalone guide](public/app/README.md) · [Full setup](SETUP.md) · [Vercel notes](VERCEL_DEPLOY.md)
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+> [!IMPORTANT]
+> This is a demonstration. Layers may contain scenarios, cached observations or estimates. Use official emergency channels for real alerts and evacuation decisions.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Preview the map
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+The [standalone app](public/app/) uses HTML, CSS and JavaScript. With Python 3 available, start a local server from the repository root.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+python -m http.server 5500 --bind 127.0.0.1 --directory public/app
+```
+
+Open [localhost:5500](http://localhost:5500) and choose the [citizen](public/app/citizen.html) or [authority](public/app/authority.html) dashboard. External map tiles may require a connection.
+
+## Choose the right project files
+
+| Task | Starting point |
+| --- | --- |
+| Change a map interaction | [Standalone JavaScript](public/app/js/) |
+| Review page layout | [Standalone CSS](public/app/css/) |
+| Follow the app entry route | [Router entry](src/routes/index.tsx) |
+| Inspect the database design | [Supabase schema](supabase-schema.sql) |
+
+The standalone preview can be explored without applying the database schema.
+
+## Work on the full app
+
+The [package scripts](package.json) run from this directory. The development stack uses React, TypeScript, TanStack Start, Tailwind CSS and Vite.
+
+```sh
+npm install
 npm run dev
 ```
 
-## Built with
+Use the URL printed by Vite. Run `npm run lint` and `npm run build` before previewing the bundle with `npm run preview`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+The project was built with Lovable. See the [Firebase notes](FIREBASE_SETUP.md) for integration details. Use a separate test project and fictional data when trying connected features.
